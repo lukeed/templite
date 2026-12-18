@@ -112,3 +112,10 @@ test('currying', t => {
 	t.same(arr, ['Hello, Jack', 'Hello, Jill', 'Hello, John']);
 	t.end();
 });
+
+test('missing nested keys below falsy values', t => {
+	const data = { count: 0, enabled: false, text: '' };
+	t.is(fn('{{count.value}}/{{enabled.value}}', data), '/');
+	t.is(fn('{{count}}/{{enabled}}/{{text.length}}', data), '0/false/0');
+	t.end();
+});

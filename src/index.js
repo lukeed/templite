@@ -5,7 +5,7 @@ export default function (str, mix) {
 		x = 0;
 		y = mix;
 		key = key.trim().split('.');
-		while (y && x < key.length) {
+		while (y != null && x < key.length) {
 			y = y[key[x++]];
 		}
 		return y != null ? y : '';
